@@ -1,35 +1,79 @@
 import { Link } from "react-router-dom";
 import Layout from "@/components/Layout";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Users, Target, TrendingUp, Globe, Zap, Shield } from "lucide-react";
+import { ArrowRight, Users, Target, TrendingUp, Globe, AlertCircle, CheckCircle, Lightbulb, Award } from "lucide-react";
 import heroBg from "@/assets/hero-bg.jpg";
 
-const stats = [
-  { value: "50+", label: "Curated Talent" },
-  { value: "12+", label: "Countries Served" },
-  { value: "95%", label: "Placement Success" },
+const problems = [
+  {
+    icon: AlertCircle,
+    title: "Roles Are Unclear",
+    description: "Founders often hire without defining the actual job to be done.",
+  },
+  {
+    icon: AlertCircle,
+    title: "Expectations Are Overloaded",
+    description: "Early sales hires are expected to wear too many hats, leading to burnout.",
+  },
+  {
+    icon: AlertCircle,
+    title: "Juniors Lack Structure",
+    description: "Without clear direction and playbooks, talent can't succeed.",
+  },
 ];
 
-const valueProps = [
+const founderBenefits = [
   {
     icon: Target,
-    title: "Stage-Fit Matching",
-    description: "We don't just find salespeople. We match curated SDRs and BDRs to your startup's exact growth stage and ICP.",
+    title: "Hire With Intention",
+    description: "We work to understand your company stage, sales motion, and what success looks like in the first 30, 60, and 90 days.",
   },
+  {
+    icon: Users,
+    title: "Fast Learners & Adaptors",
+    description: "Talent that learns quickly, works independently without micromanagement, and communicates clearly.",
+  },
+  {
+    icon: TrendingUp,
+    title: "Growth-Oriented",
+    description: "Sales professionals motivated by growth and impact, not just a paycheck.",
+  },
+];
+
+const talentBenefits = [
   {
     icon: Globe,
-    title: "Global Reach, Local Talent",
-    description: "South Africa's world-class sales professionals, timezone-aligned and culturally fluent for international markets.",
+    title: "International Exposure",
+    description: "Work with global companies and expand your professional network across borders.",
   },
   {
-    icon: Zap,
-    title: "Speed to Revenue",
-    description: "Skip the 3-month ramp. Our pre-vetted talent hits the ground running with proven playbooks and pipeline discipline.",
+    icon: Award,
+    title: "Clear Growth Paths",
+    description: "Roles where performance matters and there are real opportunities to advance your career.",
   },
   {
-    icon: Shield,
-    title: "Curated, Not Crowded",
-    description: "This isn't a job board. Every candidate is hand-selected, interview-tested, and backed by real performance data.",
+    icon: TrendingUp,
+    title: "Flexible Opportunities",
+    description: "Options to work as independent contractors or full-time hires, based on what suits you.",
+  },
+];
+
+const saAdvantages = [
+  {
+    title: "Strong Communication Skills",
+    description: "Clear, professional communication with a neutral accent that resonates globally.",
+  },
+  {
+    title: "Accountability & Ownership",
+    description: "A natural sense of responsibility and ownership over results and client relationships.",
+  },
+  {
+    title: "Client-First Mentality",
+    description: "A deep understanding of putting the client at the center of everything.",
+  },
+  {
+    title: "High Performance With Clarity",
+    description: "When expectations are clear and structure is in place, SA talent consistently exceeds them.",
   },
 ];
 
@@ -53,7 +97,7 @@ const Index = () => {
           <div className="max-w-3xl">
             <div className="animate-fade-in-up">
               <span className="inline-block px-4 py-1.5 rounded-full bg-accent/20 text-coral text-sm font-medium mb-6">
-                Curated Sales Talent for Startups
+                Curated Sales Talent for Global Founders
               </span>
             </div>
 
@@ -62,10 +106,12 @@ const Index = () => {
               <span className="text-gradient-pool">Pool</span>
             </h1>
 
-            <p className="animate-fade-in-up-delayed text-lg md:text-xl text-primary-foreground/80 max-w-xl mb-10 leading-relaxed">
-              Where high-performing South African sales talent meets
-              international founders ready to scale. Strategic. Selective.
-              Results-driven.
+            <p className="animate-fade-in-up-delayed text-lg md:text-xl text-primary-foreground/80 max-w-2xl mb-4 leading-relaxed">
+              Hiring early sales talent shouldn't feel like guesswork.
+            </p>
+
+            <p className="animate-fade-in-up-delayed text-base md:text-lg text-primary-foreground/70 max-w-2xl mb-10 leading-relaxed">
+              The Founders' Pool connects international founders with high-quality South African SDRs, BDRs, and junior AEs who are accountable, growth-oriented, and ready to hit the ground running.
             </p>
 
             <div className="animate-fade-in-up-delayed-2 flex flex-wrap gap-4">
@@ -81,108 +127,199 @@ const Index = () => {
                 </Button>
               </Link>
             </div>
+          </div>
+        </div>
+      </section>
 
-            {/* Stats */}
-            <div className="mt-16 flex gap-10">
-              {stats.map((stat) => (
-                <div key={stat.label} className="animate-fade-in-up-delayed-2">
-                  <div className="font-heading text-3xl md:text-4xl font-bold text-coral">
-                    {stat.value}
-                  </div>
-                  <div className="text-primary-foreground/60 text-sm mt-1">
-                    {stat.label}
-                  </div>
+      {/* Why It Exists */}
+      <section className="py-24 bg-background">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-16">
+            <h2 className="font-heading text-3xl md:text-4xl font-bold text-foreground mb-4">
+              Why The Founders' Pool Exists
+            </h2>
+            <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
+              Most companies don't struggle to find talent. They struggle to define what they actually need.
+            </p>
+          </div>
+
+          <div className="max-w-3xl mx-auto mb-12">
+            <p className="text-foreground text-lg mb-8 leading-relaxed">
+              Early-stage sales hires often fail because:
+            </p>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+              {problems.map((problem) => (
+                <div key={problem.title} className="p-6 rounded-xl bg-card border border-border">
+                  <problem.icon className="text-coral mb-3" size={24} />
+                  <h3 className="font-heading font-semibold text-foreground mb-2">{problem.title}</h3>
+                  <p className="text-muted-foreground text-sm">{problem.description}</p>
                 </div>
               ))}
+            </div>
+
+            <div className="p-8 rounded-2xl bg-accent/5 border border-accent/20">
+              <p className="text-foreground leading-relaxed">
+                <span className="font-heading font-semibold">The Founders' Pool was built to change that.</span> We focus on clarity first — understanding the problem the hire needs to solve — and then matching founders with talent that fits now, not just on paper.
+              </p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Value Props */}
-      <section className="py-24 bg-background">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-16">
-            <h2 className="font-heading text-3xl md:text-4xl font-bold text-foreground mb-4">
-              Why The Founders' Pool?
-            </h2>
-            <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-              We bridge the gap between exceptional South African sales talent
-              and international startups hungry for growth.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
-            {valueProps.map((prop) => (
-              <div
-                key={prop.title}
-                className="group p-8 rounded-2xl bg-card border border-border hover:border-accent/30 hover:shadow-lg transition-all duration-300"
-              >
-                <div className="w-12 h-12 rounded-xl bg-accent/10 flex items-center justify-center mb-5 group-hover:bg-accent/20 transition-colors">
-                  <prop.icon className="text-accent" size={24} />
-                </div>
-                <h3 className="font-heading text-xl font-semibold text-foreground mb-3">
-                  {prop.title}
-                </h3>
-                <p className="text-muted-foreground leading-relaxed">
-                  {prop.description}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* How It Works */}
+      {/* For Founders */}
       <section className="py-24 bg-muted/50">
         <div className="container mx-auto px-4">
           <div className="text-center mb-16">
             <h2 className="font-heading text-3xl md:text-4xl font-bold text-foreground mb-4">
-              How It Works
+              For Founders
             </h2>
+            <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
+              Hire with intention, not urgency. Whether you're building your first sales team or expanding into new markets, we help you access vetted South African sales talent that moves the needle.
+            </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-4xl mx-auto">
-            {[
-              {
-                step: "01",
-                icon: Users,
-                title: "Tell Us What You Need",
-                description: "Share your growth stage, ICP, and the type of sales talent that would move the needle.",
-              },
-              {
-                step: "02",
-                icon: Target,
-                title: "We Curate Your Match",
-                description: "Our team hand-selects candidates from the pool based on fit, experience, and drive.",
-              },
-              {
-                step: "03",
-                icon: TrendingUp,
-                title: "Scale With Confidence",
-                description: "Onboard talent that's already aligned with your motion and ready to produce results.",
-              },
-            ].map((item) => (
-              <div key={item.step} className="text-center">
-                <div className="text-5xl font-heading font-bold text-accent/20 mb-4">
-                  {item.step}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto mb-12">
+            {founderBenefits.map((benefit) => (
+              <div
+                key={benefit.title}
+                className="group p-8 rounded-2xl bg-card border border-border hover:border-accent/30 hover:shadow-lg transition-all duration-300"
+              >
+                <div className="w-12 h-12 rounded-xl bg-accent/10 flex items-center justify-center mb-5 group-hover:bg-accent/20 transition-colors">
+                  <benefit.icon className="text-accent" size={24} />
                 </div>
-                <div className="w-14 h-14 rounded-full bg-primary flex items-center justify-center mx-auto mb-5">
-                  <item.icon className="text-primary-foreground" size={24} />
-                </div>
-                <h3 className="font-heading text-lg font-semibold text-foreground mb-2">
-                  {item.title}
+                <h3 className="font-heading text-lg font-semibold text-foreground mb-3">
+                  {benefit.title}
                 </h3>
-                <p className="text-muted-foreground text-sm leading-relaxed">
-                  {item.description}
+                <p className="text-muted-foreground leading-relaxed text-sm">
+                  {benefit.description}
                 </p>
               </div>
             ))}
           </div>
+
+          <div className="max-w-3xl mx-auto p-8 rounded-2xl bg-primary/5 border border-primary/20">
+            <p className="text-foreground text-center leading-relaxed">
+              We work with you to understand your company stage, your sales motion, and what success looks like in the first 30, 60, and 90 days. Then we connect you with talent aligned to that — not a generic job description.
+            </p>
+          </div>
         </div>
       </section>
 
-      {/* CTA */}
+      {/* For Sales Talent */}
+      <section className="py-24 bg-background">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-16">
+            <h2 className="font-heading text-3xl md:text-4xl font-bold text-foreground mb-4">
+              For Sales Talent
+            </h2>
+            <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
+              This isn't mass recruitment. It's positioning. For ambitious SDRs, BDRs, and junior AEs who want exposure, clarity, and real opportunities.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto mb-12">
+            {talentBenefits.map((benefit) => (
+              <div
+                key={benefit.title}
+                className="group p-8 rounded-2xl bg-card border border-border hover:border-accent/30 hover:shadow-lg transition-all duration-300"
+              >
+                <div className="w-12 h-12 rounded-xl bg-accent/10 flex items-center justify-center mb-5 group-hover:bg-accent/20 transition-colors">
+                  <benefit.icon className="text-accent" size={24} />
+                </div>
+                <h3 className="font-heading text-lg font-semibold text-foreground mb-3">
+                  {benefit.title}
+                </h3>
+                <p className="text-muted-foreground leading-relaxed text-sm">
+                  {benefit.description}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          <div className="max-w-3xl mx-auto p-8 rounded-2xl bg-accent/5 border border-accent/20 mb-12">
+            <p className="text-foreground text-center leading-relaxed mb-6">
+              There are no guarantees — but there is intention. We focus on skills, mindset, certifications, coachability, and long-term potential.
+            </p>
+            <div className="text-center">
+              <Link to="/talent">
+                <Button variant="hero" size="lg">
+                  Apply to Join
+                  <ArrowRight size={20} />
+                </Button>
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Why South African Talent */}
+      <section className="py-24 bg-muted/50">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-16">
+            <h2 className="font-heading text-3xl md:text-4xl font-bold text-foreground mb-4">
+              Why South African Talent?
+            </h2>
+            <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
+              From experience working with international founders and companies, one thing is consistent: They're often pleasantly surprised.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto mb-12">
+            {saAdvantages.map((advantage, idx) => (
+              <div key={idx} className="flex gap-4 p-6 rounded-2xl bg-card border border-border">
+                <div className="w-8 h-8 rounded-full bg-accent/20 flex items-center justify-center shrink-0 mt-1">
+                  <CheckCircle className="text-accent" size={16} />
+                </div>
+                <div>
+                  <h3 className="font-heading font-semibold text-foreground mb-1">{advantage.title}</h3>
+                  <p className="text-muted-foreground text-sm leading-relaxed">{advantage.description}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="max-w-3xl mx-auto p-8 rounded-2xl bg-primary/5 border border-primary/20 text-center">
+            <p className="text-foreground leading-relaxed">
+              When given the right structure, SA talent doesn't just meet expectations — they often exceed them.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* About the Founder */}
+      <section className="py-24 bg-background">
+        <div className="container mx-auto px-4">
+          <div className="max-w-3xl mx-auto">
+            <div className="p-8 rounded-2xl bg-card border border-border">
+              <div className="flex items-start gap-6 mb-6">
+                <div className="w-16 h-16 rounded-full bg-accent/20 flex items-center justify-center shrink-0">
+                  <Users className="text-accent" size={32} />
+                </div>
+                <div>
+                  <h2 className="font-heading text-2xl font-bold text-foreground mb-2">
+                    About the Founder
+                  </h2>
+                  <p className="text-coral font-medium text-sm">Mbali Mahlangu</p>
+                </div>
+              </div>
+
+              <p className="text-muted-foreground leading-relaxed mb-4">
+                The Founders' Pool was founded by Mbali Mahlangu, a sales and recruitment professional with experience working across South African and international markets.
+              </p>
+
+              <p className="text-muted-foreground leading-relaxed">
+                Having seen firsthand how unclear roles, rushed hiring, and misaligned expectations derail early sales teams, Mbali built The Founders' Pool to bridge the gap between ambitious founders and capable talent.
+              </p>
+
+              <p className="text-foreground font-heading font-semibold mt-6 pt-6 border-t border-border">
+                This isn't about filling roles. It's about building teams that work.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Final CTA */}
       <section className="relative py-24 gradient-pool overflow-hidden">
         <div className="absolute inset-0 gradient-pool-radial" />
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 rounded-full border border-pool-glow/10 pool-ripple" />
@@ -192,8 +329,7 @@ const Index = () => {
             Ready to Dive In?
           </h2>
           <p className="text-primary-foreground/70 text-lg max-w-xl mx-auto mb-10">
-            Whether you're building a sales team or looking for your next big
-            opportunity, the pool is open.
+            Whether you're building a sales team or looking for your next opportunity with intention, the pool is open.
           </p>
           <div className="flex flex-wrap justify-center gap-4">
             <Link to="/talent">
